@@ -76,7 +76,7 @@ export default function StudentHome() {
       if (supabase) {
         const { data, error } = await supabase.from('shops').select('*').eq('is_active', true)
         if (data && data.length > 0) {
-          setShops(data.map(s => ({ ...s, image_url: s.image_url || getSmartShopImage(s.name, s.description) })))
+          setShops(data.map(s => ({ ...s, image_url: s.image_url || '/placeholder-logo.png' })))
           return
         }
       }

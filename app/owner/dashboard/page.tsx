@@ -93,26 +93,17 @@ export default function OwnerDashboard() {
 
   const [autoShopImagePreview, setAutoShopImagePreview] = useState('')
 
-  // Update image preview when name/description changes
+  // Update form data without auto-generating images
   const handleNameChange = (name: string) => {
-    const newForm = { ...formData, name }
-    setFormData(newForm)
-    if (!newForm.image_url) {
-      setAutoImagePreview(getSmartItemImage(name, newForm.description))
-    }
+    setFormData({ ...formData, name })
   }
 
   const handleDescriptionChange = (description: string) => {
-    const newForm = { ...formData, description }
-    setFormData(newForm)
-    if (!newForm.image_url) {
-      setAutoImagePreview(getSmartItemImage(newForm.name, description))
-    }
+    setFormData({ ...formData, description })
   }
 
   const handleShopNameChange = (name: string) => {
     setSetupData({ ...setupData, name })
-    setAutoShopImagePreview(getSmartShopImage(name))
   }
 
   useEffect(() => {
@@ -420,7 +411,7 @@ export default function OwnerDashboard() {
           name: setupData.name,
           description: setupData.description,
           is_active: false,
-          image_url: getSmartShopImage(setupData.name)
+          image_url: autoShopImagePreview || '/placeholder-logo.png'
         })
 
       if (shopError) throw shopError
@@ -595,14 +586,14 @@ export default function OwnerDashboard() {
             name: formData.name,
             description: formData.description,
             price: parseFloat(formData.price),
-            image_url: formData.image_url || getSmartItemImage(formData.name, formData.description),
+            image_url: formData.image_url || '/placeholder.jpg',
           })
           .eq('id', editingId)
 
         if (error) throw error
         toast.success('Item updated successfully')
       } else {
-        const resolvedImage = formData.image_url || getSmartItemImage(formData.name, formData.description)
+        const resolvedImage = formData.image_url || '/placeholder.jpg'
         const { error } = await supabase.from('items').insert({
           shop_id: shop.id,
           name: formData.name,
@@ -664,7 +655,7 @@ export default function OwnerDashboard() {
       price: item.price.toString(),
       image_url: item.image_url,
     })
-    setAutoImagePreview(item.image_url || getSmartItemImage(item.name, item.description))
+    setAutoImagePreview(item.image_url || '/placeholder.jpg')
     setEditingId(item.id)
     setShowAddItem(true)
   }
@@ -816,7 +807,7 @@ export default function OwnerDashboard() {
                <div className="flex justify-center mb-8">
                  <div className="relative group">
                     <div className="w-32 h-32 rounded-[2.5rem] overflow-hidden border-4 border-white shadow-2xl bg-slate-50 relative">
-                      <img src={autoShopImagePreview || getSmartShopImage(setupData.name)} className="w-full h-full object-cover" />
+                      <img src={autoShopImagePreview || '/placeholder-logo.png'} className="w-full h-full object-cover" />
                     </div>
                     <label className="absolute -bottom-2 -right-2 w-12 h-12 bg-[#ff5722] rounded-2xl shadow-lg flex items-center justify-center text-white cursor-pointer hover:scale-110 transition-all">
                       <ImageIcon size={22} />
@@ -865,7 +856,7 @@ export default function OwnerDashboard() {
               <div className="flex items-center gap-8">
                 <div className="relative group">
                   <div className="w-24 h-24 rounded-[2rem] overflow-hidden border-4 border-white shadow-2xl bg-slate-50 relative">
-                    <img src={shop.image_url || getSmartShopImage(shop.name)} alt={shop.name} className="w-full h-full object-cover" />
+                    <img src={shop.image_url || '/placeholder-logo.png'} alt={shop.name} className="w-full h-full object-cover" />
                     {isUploading && (
                       <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
                         <Loader2 className="text-white animate-spin" size={24} />
@@ -1014,7 +1005,7 @@ export default function OwnerDashboard() {
                   {items.map((item) => (
                     <div key={item.id} className="glass-card rounded-[2.5rem] overflow-hidden group">
                       <div className="h-48 relative overflow-hidden">
-                        <img src={item.image_url || getSmartItemImage(item.name)} alt={item.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" />
+                        <img src={item.image_url || '/placeholder.jpg'} alt={item.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" />
                         <div className="absolute top-4 right-4">
                           <Badge className="bg-black/50 backdrop-blur-md border-none font-black text-[10px] text-white">MENU ITEM</Badge>
                         </div>
