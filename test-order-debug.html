@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Debug Test</title>
+</head>
+<body>
+    <h2>Testing Order Creation</h2>
+    <button onclick="createTestOrder()">Create Test Order</button>
+    <button onclick="fetchOrders()">Fetch Orders</button>
+    <div id="output"></div>
+    
+    <script>
+        async function createTestOrder() {
+            const output = document.getElementById('output');
+            output.innerHTML = 'Creating test order...';
+            
+            try {
+                const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        shopId: 'shop-1',
+                        cartItems: [
+                            { itemId: 'item-1-2', name: 'Butter Croissant', price: 120, quantity: 1, subtotal: 120 }
+                        ],
+                        total: 120,
+                        user: { id: 'test-user-id' }
+                    }),
+                });
+                
+                const data = await response.json();
+                output.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                output.innerHTML = `Error: ${error.message}`;
+            }
+        }
+        
+        async function fetchOrders() {
+            const output = document.getElementById('output');
+            output.innerHTML = 'Fetching orders...';
+            
+            try {
+                // This would need to be done via an API endpoint
+                output.innerHTML = 'Order fetching needs to be done in owner dashboard';
+            } catch (error) {
+                output.innerHTML = `Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

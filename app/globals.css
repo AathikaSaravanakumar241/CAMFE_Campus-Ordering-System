@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: 225 60% 98%; /* Very light blue/lavender background */
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --primary: 221.2 83.2% 53.3%; /* Standard blue */
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 221.2 83.2% 53.3%;
+  --radius: 1rem;
+}
+
+/* Dark Theme Wrapper for Landing Page */
+.dark-theme {
+  --background: 260 40% 5%;
+  --foreground: 0 0% 98%;
+  --card: 260 40% 8%;
+  --card-foreground: 0 0% 98%;
+  --primary: 263.4 70% 50.4%;
+  --border: 260 30% 15%;
+  --input: 260 30% 15%;
+  background: radial-gradient(circle at top right, #3b0a7d 0%, #1a1c2c 100%) !important;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    min-height: 100vh;
+    transition: background-color 0.3s ease;
+  }
+}
+
+@utility glass {
+  @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-xl;
+}
+
+@utility glass-card {
+  @apply bg-white rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-slate-100;
+}
+
+@utility btn-student {
+  @apply bg-[#0062ff] hover:bg-[#0052d9] text-white font-bold py-4 rounded-xl transition-all active:scale-[0.98] shadow-lg shadow-blue-500/10;
+}
+
+@utility btn-owner {
+  @apply bg-[#ff5722] hover:bg-[#e64a19] text-white font-bold py-4 rounded-xl transition-all active:scale-[0.98] shadow-lg shadow-orange-500/10;
+}
+
+@utility input-premium {
+  @apply bg-[#eff4ff] border-transparent focus:border-[#0062ff]/30 focus:ring-4 focus:ring-[#0062ff]/10 transition-all rounded-xl text-slate-900 placeholder:text-slate-400;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400;
+}

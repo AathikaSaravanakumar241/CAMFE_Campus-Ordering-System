@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Checkout URL</title>
+</head>
+<body>
+    <h2>Testing Checkout URL Generation</h2>
+    <script>
+        const testCart = {"item-1":2,"item-2":1};
+        const encodedCart = encodeURIComponent(JSON.stringify(testCart));
+        const testUrl = `http://localhost:3000/student/checkout?shopId=shop-1&cart=${encodedCart}`;
+        console.log('Test URL:', testUrl);
+        document.body.innerHTML += `<p><a href="${testUrl}" target="_blank">Test Checkout with Cart Data</a></p>`;
+        document.body.innerHTML += `<p>Cart Data: ${JSON.stringify(testCart)}</p>`;
+        document.body.innerHTML += `<p>Encoded Cart: ${encodedCart}</p>`;
+    </script>
+</body>
+</html>

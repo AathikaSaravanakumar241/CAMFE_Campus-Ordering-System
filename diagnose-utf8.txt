@@ -1,0 +1,22 @@
+﻿
+========== CAMFE App Diagnostics ==========
+
+1. Checking shops table...
+   Found 1 shop(s):
+   - [PUBLISHED] SEYON (id: cf8093e2-41da-4cbc-8be8-3cffa8ab8a43)
+
+2. Checking items table...
+   Found 1 item(s):
+   - [AVAILABLE] Egg noodles Γé╣90 (shop: cf8093e2-41da-4cbc-8be8-3cffa8ab8a43)
+
+3. Checking orders table...
+   Found 0 recent order(s):
+
+4. Checking profiles table...
+   Found 0 profile(s):
+
+5. Cross-checking shop-owner profile links...
+   Γ¥î Shop "SEYON" has NO matching profile! (owner_id: 91b7e3f2-5889-4c79-beac-9e459cac00d3)
+
+========== End of Diagnostics ==========
+
